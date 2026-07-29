@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        修复Firefox键盘跨行移动光标受阻的bug
 // @description https://bugzilla.mozilla.org/show_bug.cgi?id=1761941
-// @version     1.0.1
+// @version     1.0.2
 // @author      satgo1546
 // @homepageURL https://satgo1546.github.io/bookmarkvar/
 // @namespace   https://satgo1546.github.io/
@@ -29,6 +29,7 @@ addEventListener('keydown', e => {
 					} else if (selectionStart === selectionEnd) {
 						if (newHead < el.selectionStart) {
 							el.selectionStart = newHead
+              el.selectionDirection = 'backward'
 						} else {
 							el.selectionEnd = newHead
 						}
