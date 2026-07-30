@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        修复Firefox键盘跨行移动光标受阻的bug
 // @description https://bugzilla.mozilla.org/show_bug.cgi?id=1761941
-// @version     1.0.3
+// @version     1.1.0
 // @author      satgo1546
 // @homepageURL https://satgo1546.github.io/bookmarkvar/
 // @namespace   https://satgo1546.github.io/
@@ -13,8 +13,8 @@
 addEventListener('keydown', e => {
 	// originalTarget仅限Firefox支持，可以偷出shadow DOM（无论开闭）里的元素。
 	const el = e.originalTarget ?? e.target
-	if (el.tagName === 'TEXTAREA') {
-		if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+	if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+		if (el.tagName === 'TEXTAREA') {
 			const {selectionStart, selectionEnd, selectionDirection} = el
 			const head = selectionDirection === 'backward' ? selectionStart : selectionEnd
 			// 等待浏览器完成事件处理。
@@ -40,8 +40,21 @@ addEventListener('keydown', e => {
 					}
 				}
 			})
+		} else if (el.contentEditable === 'true') {
+			const {type, rangeCount, direction, anchorNode, anchorOffset, focusNode, focusOffset} = getSelection()
+			// 等待浏览器完成事件处理。
+			requestAnimationFrame(() => {
+				if (!el.isConnected || !el.matches(':focus')) return
+					// 如果光标位置仍不变，则补偿一次移动。
+					const s = getSelection()
+					if (
+						s.type === type && s.rangeCount === rangeCount && s.direction === direction
+						&& s.anchorNode === anchorNode && s.anchorOffset === anchorOffset
+						&& s.focusNode === focusNode && s.focusOffset === focusOffset
+					) {
+						s.modify(e.shiftKey ? 'extend' : 'move', e.key === 'ArrowLeft' ? 'left' : 'right', 'character')
+					}
+			})
 		}
 	}
-  // for contentEditable:
-  // getSelection().modify('move', 'forward', 'word')
 }, {capture: true})
