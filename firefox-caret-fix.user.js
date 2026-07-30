@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        修复Firefox键盘跨行移动光标受阻的bug
 // @description https://bugzilla.mozilla.org/show_bug.cgi?id=1761941
-// @version     1.0.2
+// @version     1.0.3
 // @author      satgo1546
 // @homepageURL https://satgo1546.github.io/bookmarkvar/
 // @namespace   https://satgo1546.github.io/
@@ -14,9 +14,9 @@ addEventListener('keydown', e => {
 	// originalTarget仅限Firefox支持，可以偷出shadow DOM（无论开闭）里的元素。
 	const el = e.originalTarget ?? e.target
 	if (el.tagName === 'TEXTAREA') {
-		const {selectionStart, selectionEnd, selectionDirection} = el
-		const head = selectionDirection === 'backward' ? selectionStart : selectionEnd
-		if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+		if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+			const {selectionStart, selectionEnd, selectionDirection} = el
+			const head = selectionDirection === 'backward' ? selectionStart : selectionEnd
 			// 等待浏览器完成事件处理。
 			// setTimeout有闪烁的问题，换requestAnimationFrame就好了，我也不知道为什么。
 			requestAnimationFrame(() => {
@@ -29,7 +29,7 @@ addEventListener('keydown', e => {
 					} else if (selectionStart === selectionEnd) {
 						if (newHead < el.selectionStart) {
 							el.selectionStart = newHead
-              el.selectionDirection = 'backward'
+							el.selectionDirection = 'backward'
 						} else {
 							el.selectionEnd = newHead
 						}
