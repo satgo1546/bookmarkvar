@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name        禁止类SPA网站劫持跨页链接单击事件
 // @description Kill superfluous SPAs, e.g., GitHub
-// @version     20261217.1
+// @version     20261217.2
 // @author      satgo1546
 // @homepageURL https://satgo1546.github.io/bookmarkvar/
 // @namespace   https://satgo1546.github.io/
-// @icon        data:image/webp;base64,UklGRsoAAABXRUJQVlA4TL0AAAAvP8APEEdAIECRJ/4fcYMlbhAIUOSRe5a44xkyAYtFUV8TMXximP8AAOF+SJbJWvU4YXAVyVZcYeFaiAUsYOFaiAUs4DvrW+7/TET/J6Cdztvt1X83gd1knYbVTLqJrpthJRPY6Cbb5VInlWwkqsOlnoW1rJvD3WE9cHUEqOd4tVvN8AkMJ3VAeOblMC6rAB2GSRc07IJCWAVo4ougdXTDieapTrRbSeKLUAdo0gUNu6AQtpv/D7xMvGwP/xUA
+// @icon        data:image/webp;base64,UklGRsoAAABXRUJQVlA4TL0AAAAvP8APEEdAIECRJ/4fcYMlbhAIUOSRe5a44xkyAYtFUV8TMXximP8AAOF+SJbJWvU4YXAVyVZcxcK1EAtYwMK1EAtYwDfZ3nL/ZyL6PwHb6bi9vfrvBnCYzNOwmkEz0XkzrGQAO81kv5zqoJKdRLU71bOwlnmze9itB65WgHrWq8Nquk+gO6gDwjMvu3FZBWg3TJqgYRMUwipAE18EraMZDjRPdaDNShJfhDpAkyZo2ASFcLv5/8BL8JKH/woA
 // @match       https://github.com/*
 // @grant       none
 // @run-at      document-start
