@@ -46,6 +46,12 @@
 				text-align: center;
 			}
 
+			body > img {
+				display: block;
+				max-width: 100%;
+				margin: 1em auto;
+			}
+
 			textarea {
 				display: block;
 				margin: 0 auto;
@@ -93,6 +99,7 @@
 		<p>光标在行末时，按<kbd>→</kbd>会转到次行首，逻辑上原地不动。参照<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1761941" title="Unusual cursor position/traveling at line end of multi line paragraph (content editable)">工单</a>。</p>
 
 		<h2><a href="kill-spas.user.js">禁止类SPA网站劫持跨页链接单击事件</a></h2>
+		<img src="kill-spas-annotated.webp" width="686" height="268">
 		<p>许多SPA网站的导航操作反馈不足，有的甚至比刷新还慢，恢复浏览器导航可获得更好的浏览体验。默认仅作用于GitHub.com，可通过用户脚本管理器选项添加更多生效的网站。</p>
 
 		<script>
