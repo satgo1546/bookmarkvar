@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        禁止类SPA网站劫持跨页链接单击事件
 // @description Kill superfluous SPAs, e.g., GitHub
-// @version     20261217.0
+// @version     20261217.1
 // @author      satgo1546
 // @homepageURL https://satgo1546.github.io/bookmarkvar/
 // @namespace   https://satgo1546.github.io/
@@ -11,21 +11,15 @@
 // @run-at      document-start
 // ==/UserScript==
 
-{
-	addEventListener('click', event => {
-		if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-		let a
-		for (const node of event.composedPath()) if (node instanceof HTMLAnchorElement) {
-			a = node
-			break
-		}
-		if (!a) return
-		const s = (a.getAttribute('href') || '').trim()
-		if (/^($|#|javascript:|blob:)/i.test(s)) return
-		if (!/^[a-z]+:/i.test(s) || /^(https?):/i.test(s)) {
-			let url = new URL(a.href)
-			if (url.origin === location.origin && url.pathname === location.pathname && url.search === location.search) return
-		}
-		event.stopImmediatePropagation()
-	}, { capture: true })
-}
+addEventListener('click', event => {
+	if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+	const a = event.composedPath().find(el => el instanceof HTMLAnchorElement)
+	if (!a) return
+	const s = (a.getAttribute('href') || '').trim()
+	if (/^($|#|javascript:|blob:)/i.test(s)) return
+	if (!/^[a-z]+:/i.test(s) || /^(https?):/i.test(s)) {
+		let url = new URL(a.href)
+		if (url.origin === location.origin && url.pathname === location.pathname && url.search === location.search) return
+	}
+	event.stopImmediatePropagation()
+}, { capture: true })
